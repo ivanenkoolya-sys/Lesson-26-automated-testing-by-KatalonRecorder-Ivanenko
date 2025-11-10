@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+<title>Adidas_UA_TestProject</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Opening  main page and checking  title</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>https://www.adidas.ua/<datalist><option>https://www.adidas.ua/</option></datalist></td><td></td></tr>
+<tr><td>waitForElementPresent</td><td>css=header<datalist><option>css=header</option></datalist></td><td>20000</td></tr>
+<tr><td>assertElementPresent</td><td>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a<datalist><option>xpass=//header//a[contains(@class,'logo')]</option><option>xpath=//header//a[contains(@class,'logo')]</option><option>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a</option></datalist></td><td></td></tr>
+<tr><td>store</td><td>https://www.adidas.ua/<datalist><option>https://www.adidas.ua/</option></datalist></td><td>baseURL</td></tr>
+<tr><td>storeText</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/div/section[1]/div/div[2]/div/div[3]/div/div/a<datalist><option>css=button-main_text</option><option>css=button[data-auto-id='add-to-bag']</option><option>css=button[data-v-25a2ef56]</option><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/section[1]/div/div[2]/div/div[3]/div/div/a</option></datalist></td><td>buyButtonText</td></tr>
+<tr><td>echo</td><td>button has text:${buyButtonText}<datalist><option>${buyButtonText}</option><option>button has text:${buyButtonText}</option></datalist></td><td></td></tr>
+<tr><td>verifyEval </td><td> "${buyButtonText}".trim().length > 0 <datalist><option>verifyEval | "${buyButtonText}".trim().length > 0 | true</option><option> "${buyButtonText}".trim().length > 0 </option></datalist></td><td>true</td></tr>
+<tr><td>storeText</td><td>css=button:contains('КУПИТИ')<datalist><option>${buyButtonText}</option><option>css=button[data-auto-id='add-to-bag']</option><option>css=button:contains('КУПИТИ')</option></datalist></td><td>buyButtonText</td></tr>
+<tr><td>assertElementPresent</td><td>css=input[placeholder*="Пошук"]<datalist><option>css=input[placeholder*="Пошук"]</option></datalist></td><td></td></tr>
+<tr><td>echo</td><td>base URL=${baseURL}<datalist><option>base URL=${baseURL}</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">searching  products and checking results</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>${baseURL}<datalist><option>${baseURL}</option></datalist></td><td></td></tr>
+<tr><td>waitForElementPresent</td><td>css=input[placeholder*="Пошук"]<datalist><option>css=input[type='search']</option><option>css=input[placeholder*="Пошук"]</option></datalist></td><td>10000</td></tr>
+<tr><td>store</td><td>кросівки<datalist><option>кросівки</option></datalist></td><td>searchQuery</td></tr>
+<tr><td>type</td><td>css=input[placeholder*='Пошук']<datalist><option>css=input[placeholder*='Пошук']</option></datalist></td><td>${searchQuery}</td></tr>
+<tr><td>sendKeysAndWait</td><td>css=input[placeholder*=${searchQuery}]<datalist><option>xpath=</option><option>xpath=</option><option>css=</option><option>кросівки</option><option>${searchQuery}</option><option>css=input[placeholder]</option><option>css=input[placeholder*]</option><option>css=input[placeholder*=${searchQuery}]</option></datalist></td><td>${KEY_ENTER}</td></tr>
+<tr><td>assertElementPresent</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div.store > div > div.list.store__list > div:nth-child(1) > div.product__content<datalist><option>css=.gl-product-card</option><option>css=[data-auto-id="product-teaser"]</option><option>css=div.dinamec-page-content</option><option>css=div.product-content</option><option>css=.list__item</option><option>css=#__layout > div > div.layout-default__main-container > main > div > div.store > div > div.list.store__list > div:nth-child(1) > div.product__content</option></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[3]/div/div[2]/div[1]/div[1]/a/span[1]/div<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[3]/div/div[2]/div[1]/div[1]/a/span[1]/div</option></datalist></td><td>firstProduktTitle</td></tr>
+<tr><td>echo</td><td>first produkt:{firstProduktTitle}<datalist><option>first produkt:{firstProduktTitle}</option></datalist></td><td></td></tr>
+<tr><td>verifyTextPresent</td><td>${searchQuery}<datalist><option>${searchQuery}</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a<datalist><option>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Get  product page and check out  details</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>${baseUrl}search?s=кросівки<datalist></datalist></td><td></td></tr>
+<tr><td>sendKeysAndWait</td><td>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__search-and-icons > div > div.search-input.search.header-search.header-icon-container__search.search-input--header > div.search-input__wrapper > input<datalist><option>css=[data-testid="search-input"]</option><option>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__search-and-icons > div > div.search-input.search.header-search.header-icon-container__search.search-input--header > div.search-input__wrapper > input</option></datalist></td><td>${KEY_ENTER}</td></tr>
+<tr><td>waitForElementPresent</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div.store > div > div.list.store__list > div:nth-child(1) > div > div.product__image > a > picture.image-main.image > img<datalist></datalist></td><td>10000</td></tr>
+<tr><td>store</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div.store > div > div.list.store__list > div:nth-child(1) > div > div.product__image > a > picture.image-main.image > img<datalist></datalist></td><td>firstProduktLink</td></tr>
+<tr><td>click</td><td>${firstProduktLink}<datalist></datalist></td><td></td></tr>
+<tr><td>assertElementPresent</td><td>xpath=//h1<datalist></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>xpath=//h1<datalist><option>xpath</option><option>xpath=//</option><option>xpath=//h1</option></datalist></td><td>produktTitle</td></tr>
+<tr><td>assertElementPresent</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > div:nth-child(8) > div > div.product__buy.button-main.product__buy.button-main--style-dark > button<datalist><option>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > div:nth-child(8) > div > div.product__buy.button-main.product__buy.button-main--style-dark > button</option></datalist></td><td></td></tr>
+<tr><td>verifyText</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > p.common-text.product__title > span<datalist><option>xpath=//h1</option><option>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > p.common-text.product__title > span</option></datalist></td><td>Кросівки Lightblaze</td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/div[4]/div/div[1]/button<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/div[4]/div/div[1]/button</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Adding products  and checking cart</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>https://www.adidas.ua/krosivki-lightblaze-sportswear-js0913<datalist><option>${baseURL}</option><option>${baseURL}/krosivki-lightblaze-sportswear-js0913</option><option>${baseURL}search?=krosivki-lightblaze-sportswear-js0913</option><option>${baseURL}krosivki-lightblaze-sportswear-js0913</option><option>${baseUrl}search?s=кросівки</option><option>https://www.adidas.ua/krosivki-lightblaze-sportswear-js0913</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/span/div/div[1]/ul/li[3]/div/div[1]<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/span/div/div[1]/ul/li[3]/div/div[1]</option><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/span/div/div[1]/ul/li[3]/div/div[1]</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > div:nth-child(8) > div > div.product__buy.button-main.product__buy.button-main--style-dark > button<datalist><option>css=#__layout > div > div.layout-default__main-container > main > div > div:nth-child(2) > section > div.product__sidebar > div > div:nth-child(8) > div > div.product__buy.button-main.product__buy.button-main--style-dark > button</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/div[2]/div/div/div/div[2]/div/div/div[2]/div[2]/div[5]/div[1]/a<datalist><option>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[3]/div[2]/div[3]/div/div[5]/div/div/a</option><option>xpath=//*[@id="__layout"]/div/div[2]/div/div/div/div[2]/div/div/div[2]/div[2]/div[5]/div[1]/a</option></datalist></td><td></td></tr>
+<tr><td>waitForElementPresent</td><td>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__search-and-icons > div > div.cart.header-icon-container__bag > div > div > a<datalist><option>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__search-and-icons > div > div.cart.header-icon-container__bag > div > div > a</option></datalist></td><td>1</td></tr>
+<tr><td>assertElementPresent</td><td>css=#__layout > div > div.layout-default__main-container > main > section > div > div > div > div.cart__content > div.cart__contents > div.cart__list > div > div.product<datalist><option>${baseUrl}search?s=кросівки</option><option>xpath=//*[@id="__layout"]/div/div[1]/main/div/div[2]/section/div[3]/div/span/div/div[1]/ul/li[3]/div/div[1]</option><option>css=#__layout > div > div.layout-default__main-container > main > section > div > div > div > div.cart__content > div.cart__contents > div.cart__list > div > div.product</option></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/section/div/div/div/div[1]/div[2]/div[4]/div/div[1]/div[2]/div[1]/a<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/section/div/div/div/div[1]/div[2]/div[4]/div/div[1]/div[2]/div[1]/a</option></datalist></td><td>cartItemTitle</td></tr>
+<tr><td>verifyText</td><td>xpath=//*[@id="__layout"]/div/div[1]/main/section/div/div/div/div[1]/div[2]/div[4]/div/div[1]/div[2]/div[1]/a<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/section/div/div/div/div[1]/div[2]/div[4]/div/div[1]/div[2]/div[1]/a</option></datalist></td><td>Кросівки Lightblaze</td></tr>
+<tr><td>click</td><td>css=#__layout > div > div.layout-default__main-container > main > section > div > div > div > div.cart__content > div.cart__contents > div.cart__list > div > div.product > div.product__actions > div.product__actions--remove<datalist><option>xpath=//*[@id="__layout"]/div/div[1]/main/section/div/div/div/div[1]/div[2]/div[4]/div/div[1]/div[3]/div[1]/svg</option><option>css=#__layout > div > div.layout-default__main-container > main > section > div > div > div > div.cart__content > div.cart__contents > div.cart__list > div > div.product > div.product__actions > div.product__actions--remove</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a<datalist><option>base url=${baseURL}</option><option>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a</option></datalist></td><td></td></tr>
+</tbody></table>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3" data-tags="">Checking  navigation menu and categories</td></tr>
+</thead>
+<tbody>
+<tr><td>open</td><td>${baseURL}<datalist><option>${baseURL}</option></datalist></td><td></td></tr>
+<tr><td>open</td><td>https://www.adidas.ua/<datalist><option>https://www.adidas.ua/</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>link=ЧОЛОВІКИ<datalist><option>link=ЧОЛОВІКИ</option><option>xpath=//a[contains(text(),'ЧОЛОВІКИ')]</option><option>xpath=//div[@id='__layout']/div/header/div/div[2]/div/div[3]/div[2]/div[2]/ul/li/a</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Увійти'])[1]/following::a[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='допомога'])[1]/following::a[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='ПОПУЛЯРНЕ'])[1]/preceding::a[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='ДНІ ШОПІНГУ -22%'])[1]/preceding::a[2]</option><option>xpath=//*/text()[normalize-space(.)='ЧОЛОВІКИ']/parent::*</option><option>xpath=//a[contains(@href, '/choloviki-store')]</option><option>xpath=//div[2]/ul/li/a</option><option>css=a.menu-text-item.header-menu__item__link.menu-text-item--first-level-style.menu-text-item--bold-style</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>link=Все для чоловіків<datalist><option>link=Все для чоловіків</option><option>xpath=//a[contains(text(),'Все для чоловіків')]</option><option>xpath=//div[@id='__layout']/div/header/div/div[2]/div/div[3]/div[2]/div[2]/ul/li/div[2]/div/div[2]/div/div/a</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='TERREX'])[3]/following::a[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Y-3'])[3]/following::a[2]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Все взуття для чоловіків'])[1]/preceding::a[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Весь одяг для чоловіків'])[1]/preceding::a[2]</option><option>xpath=//*/text()[normalize-space(.)='Все для чоловіків']/parent::*</option><option>xpath=//div[2]/div/div[2]/div/div/a</option><option>css=a.menu-text-item.menu-footer__link.menu-text-item--footer-style.menu-text-item--normal-style</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//div[@id='__layout']/div/div/main/div/div[2]/div/div/div/h1<datalist><option>xpath=//div[@id='__layout']/div/div/main/div/div[2]/div/div/div/h1</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Чоловіки'])[1]/following::h1[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Головна'])[1]/following::h1[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='[2546]'])[1]/preceding::h1[1]</option><option>xpath=(.//*[normalize-space(text()) and normalize-space(.)='Фільтр'])[1]/preceding::h1[1]</option><option>xpath=//*/text()[normalize-space(.)='Каталог товарів для чоловіків']/parent::*</option><option>xpath=//h1</option><option>css=h1.head__title</option></datalist></td><td></td></tr>
+<tr><td>store</td><td>ЧОЛОВІКИ<datalist><option>ЧОЛОВІКИ</option></datalist></td><td>menuItem</td></tr>
+<tr><td>click</td><td>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__menu-container > ul > li:nth-child(1) > div.desktop-menu.header-menu__item__container > div > div:nth-child(1) > div:nth-child(6) > div<datalist><option>css=#__layout > div > header > div > div:nth-child(2) > div > div.header-main__actions-container > div.header-main__actions-container__bottom.common-row.header-main__actions-container__bottom > div.header-main__actions-container__bottom__menu-container > ul > li:nth-child(1) > div.desktop-menu.header-menu__item__container > div > div:nth-child(1) > div:nth-child(6) > div</option></datalist></td><td></td></tr>
+<tr><td>storeText</td><td>xpath=//h1<datalist><option>xpath=//h1</option></datalist></td><td>categoryHeading</td></tr>
+<tr><td>echo</td><td>Category heading: ${categoryHeading}<datalist><option>Category heading: ${categoryHeading}</option></datalist></td><td></td></tr>
+<tr><td>verifyTextPresent</td><td>${menuItem}<datalist><option>${menuItem}</option></datalist></td><td></td></tr>
+<tr><td>click</td><td>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a<datalist><option>xpath=//*[@id="__layout"]/div/header/div/div[2]/div/div[2]/a</option></datalist></td><td></td></tr>
+</tbody></table>
+</body>
+</html>
